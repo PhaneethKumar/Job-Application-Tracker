@@ -2,14 +2,14 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/mongodb');
-
+const userRoutes = require('./routes/user.route');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
+app.use('/api/users', userRoutes);
 
 app.use((_req, res) => {
     res.status(404).json({ message: 'Route not found' });
